@@ -25,6 +25,39 @@ function qual(cmd) {
 }
 const AGENTES = () => ({ claude: qual("claude"), codex: qual("codex") });
 
+// A conta está conectada? (o comando do Claude/Codex tem um login próprio, separado do app)
+function conectado(agente, caminho) {
+  if (!caminho) return false;
+  try {
+    if (agente === "claude") return JSON.parse(execFileSync(caminho, ["auth", "status"], { env: ENV, timeout: 15000 }).toString()).loggedIn === true;
+    execFileSync(caminho, ["login", "status"], { env: ENV, timeout: 15000, stdio: "pipe" });
+    return true;
+  } catch { return false; }
+}
+function contas() {
+  const a = AGENTES();
+  return { claude: conectado("claude", a.claude), codex: conectado("codex", a.codex) };
+}
+// as opções do Codex mudam de versão para versão: lê a ajuda dele e usa o que existir
+function opcoesCodex(caminho) {
+  let ajuda = "";
+  try { ajuda = execFileSync(caminho, ["exec", "--help"], { env: ENV, timeout: 15000 }).toString(); } catch {}
+  if (ajuda.includes("--approve-for-me")) return ["--approve-for-me"];   // versões novas (já usa o sandbox de escrita na pasta)
+  if (ajuda.includes("--full-auto")) return ["--full-auto"];             // versões antigas
+  return ["-s", "workspace-write"];
+}
+let conectando = null;
+function conectar(agente) {
+  const a = AGENTES();
+  if (!a[agente]) throw new Error(`não achei o ${agente} neste Mac`);
+  if (conectando && conectando.exitCode === null) return;
+  // abre a página de login no navegador; a pessoa só clica em Autorizar
+  conectando = spawn(a[agente], agente === "claude" ? ["auth", "login"] : ["login"], { env: ENV, stdio: ["ignore", "pipe", "pipe"] });
+  const log = fs.createWriteStream(path.join(RAIZ, ".login.log"), { flags: "a" });
+  conectando.stdout.pipe(log); conectando.stderr.pipe(log);
+  setTimeout(() => { if (conectando && conectando.exitCode === null) conectando.kill("SIGTERM"); }, 10 * 60 * 1000);
+}
+
 function json(res, cod, obj) { res.writeHead(cod, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); }
 function dentro(rel) {
   const p = path.resolve(RAIZ, rel || "");
@@ -90,6 +123,7 @@ function legivel(linha) {
 function editar({ estilo, video, agente, cortar }) {
   const ags = AGENTES();
   if (!ags[agente]) throw new Error(`não achei o ${agente} neste Mac`);
+  if (!conectado(agente, ags[agente])) throw new Error("conta-desconectada");
   const corte = cortar
     ? `Antes de tudo, corte os silêncios: ./py ferramentas/cortar_silencios.py estilos/${estilo}/videos/${video}.mp4 (o original fica como ${video}-bruto.mp4). `
     : "O vídeo já está cortado: não corte silêncios. ";
@@ -98,7 +132,7 @@ function editar({ estilo, video, agente, cortar }) {
   const args = agente === "claude"
     ? ["-p", prompt, "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
        "--allowedTools", "Bash", "Read", "Write", "Edit", "Glob", "Grep", "Task", "TodoWrite", "WebFetch", "WebSearch"]
-    : ["exec", "--json", "--skip-git-repo-check", "--full-auto", "-c", "sandbox_workspace_write.network_access=true", prompt];
+    : ["exec", "--json", "--skip-git-repo-check", ...opcoesCodex(ags.codex), "-c", "sandbox_workspace_write.network_access=true", prompt];
   const id = `${estilo}-${video}-${Date.now()}`;
   const log = path.join(RAIZ, "estilos", estilo, "videos", `${video}.log`);
   const t = { id, estilo, video, agente, inicio: Date.now(), linhas: [], estado: "editando", render: null, prompt };
@@ -137,7 +171,7 @@ const servidor = http.createServer(async (req, res) => {
   try {
     if (req.method === "GET" && (u.pathname === "/" || u.pathname === "/index.html")) return servirArquivo(req, res, path.join(RAIZ, "painel", "index.html"));
     if (req.method === "GET" && u.pathname === "/api/estado") {
-      return json(res, 200, { estilos: ESTILOS, agentes: AGENTES(), renders: renders(),
+      return json(res, 200, { estilos: ESTILOS, agentes: AGENTES(), contas: contas(), renders: renders(),
         trabalhos: [...trabalhos.values()].map(({ parar, linhas, ...t }) => ({ ...t, ultima: linhas.at(-1) || "" })) });
     }
     if (req.method === "GET" && u.pathname === "/arquivo") return servirArquivo(req, res, dentro(u.searchParams.get("caminho")));
@@ -163,6 +197,12 @@ const servidor = http.createServer(async (req, res) => {
       w.on("error", (e) => json(res, 500, { erro: String(e) }));
       return;
     }
+    if (req.method === "POST" && u.pathname === "/api/conectar") {
+      const b = await corpo(req);
+      conectar(b.agente === "codex" ? "codex" : "claude");
+      return json(res, 200, { ok: true });
+    }
+    if (req.method === "GET" && u.pathname === "/api/contas") return json(res, 200, contas());
     if (req.method === "POST" && u.pathname === "/api/editar") {
       const b = await corpo(req);
       if (!ESTILOS[b.estilo] || !/^Video\d+$/.test(b.video || "")) return json(res, 400, { erro: "pedido inválido" });

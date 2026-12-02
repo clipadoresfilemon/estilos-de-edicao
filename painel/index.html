@@ -144,6 +144,12 @@
       <button data-ag="codex">Codex</button>
     </div>
   </div>
+  <div class="colar" id="conectar" style="border-color:var(--acento)">
+    <div style="font-size:16px"><b>Falta conectar a sua conta do <span class="nomeAg">Claude</span></b> (só uma vez).</div>
+    <div style="margin:6px 0 12px;color:var(--suave)">Clique no botão: vai abrir uma página no navegador. Lá, entre na sua conta (se pedir) e clique em <b>Autorizar</b>. Depois é só voltar para cá: o vídeo começa sozinho.</div>
+    <button class="btn" id="btnConectar">Conectar minha conta</button>
+    <div id="conectarEstado" class="resumo" style="margin-top:10px"></div>
+  </div>
   <div class="colar" id="colar">
     <div id="colarMotivo"><b>Não achei o Claude Code nem o Codex instalados como comando.</b></div><div style="margin-top:6px">Sem problema: copie a frase abaixo e cole na conversa do Claude Code (ou do Codex). Ele edita do mesmo jeito.</div>
     <code id="frase"></code>
@@ -167,7 +173,7 @@
 
 <script>
 const $ = (s) => document.querySelector(s);
-const st = { cortar: true, estilo: null, video: null, arquivoVideo: null, agente: null, agentes: {}, trabalho: null, mudo: true };
+const st = { contas: {}, cortar: true, estilo: null, video: null, arquivoVideo: null, agente: null, agentes: {}, trabalho: null, mudo: true };
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 async function estado() { return (await fetch("/api/estado")).json(); }
@@ -266,7 +272,9 @@ async function editar() {
   }
   if (!st.agente) { mostrarColar(); return; }
   $("#colar").style.display = "none";
+  if (!st.contas[st.agente]) { mostrarConectar(true); return; }
   const r = await (await fetch("/api/editar", { method: "POST", body: JSON.stringify({ estilo: st.estilo, video: st.video, agente: st.agente, cortar: st.cortar }) })).json();
+  if (r.erro === "conta-desconectada") { st.contas[st.agente] = false; mostrarConectar(true); return; }
   if (r.erro) { $("#resumo").innerHTML = `<span style="color:var(--vermelho);font-weight:700">Não consegui começar: ${r.erro}</span>`; mostrarColar(); return; }
   st.trabalho = { id: r.id, estado: "editando" };
   $("#progresso").style.display = "block"; $("#resultado").style.display = "none"; $("#log").innerHTML = "";
@@ -297,10 +305,46 @@ async function acompanhar() {
     }
     else if (t.estado === "erro" || t.estado === "terminou") {
       const login = t.linhas.some((l) => /authenticat|log ?in|login|unauthori/i.test(l));
-      mostrarColar(login ? `<b>O ${t.agente === "codex" ? "Codex" : "Claude Code"} deste Mac pediu login.</b> Abra o Terminal, digite <code style="display:inline;padding:2px 6px">${t.agente}</code>, aperte Enter e entre na sua conta. Ou cole a frase abaixo na conversa:` : "<b>O agente parou antes do fim.</b>");
+      if (login) { st.contas[t.agente] = false; mostrarConectar(true); }
+      else mostrarColar("<b>O agente parou antes do fim.</b> Veja o registro acima, ou cole a frase abaixo na conversa do Claude Code (ou do Codex):");
     }
     carregarMeus(); atualizar();
   }
+}
+function nomeAgente(a) { return a === "codex" ? "ChatGPT (Codex)" : "Claude"; }
+function mostrarConectar(editarDepois) {
+  st.editarDepois = !!editarDepois;
+  document.querySelectorAll(".nomeAg").forEach((e) => (e.textContent = nomeAgente(st.agente)));
+  $("#conectarEstado").textContent = "";
+  $("#btnConectar").disabled = false; $("#btnConectar").textContent = "Conectar minha conta";
+  $("#conectar").style.display = "block";
+  $("#conectar").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function conectarConta() {
+  const ag = st.agente;
+  $("#btnConectar").disabled = true; $("#btnConectar").textContent = "Esperando você autorizar…";
+  $("#conectarEstado").innerHTML = "Abri a página no navegador. Clique em <b>Autorizar</b> e volte para cá.";
+  await fetch("/api/conectar", { method: "POST", body: JSON.stringify({ agente: ag }) });
+  const fim = Date.now() + 10 * 60 * 1000;
+  while (Date.now() < fim) {
+    await new Promise((r) => setTimeout(r, 3000));
+    const c = await (await fetch("/api/contas")).json();
+    if (c[ag]) {
+      st.contas = c; mostrarPill();
+      $("#conectarEstado").innerHTML = '<span style="color:var(--verde);font-weight:700">Conta conectada ✓</span>';
+      setTimeout(() => { $("#conectar").style.display = "none"; if (st.editarDepois) editar(); }, 1200);
+      return;
+    }
+  }
+  $("#btnConectar").disabled = false; $("#btnConectar").textContent = "Tentar de novo";
+  $("#conectarEstado").textContent = "Não recebi a autorização. Clique para abrir a página de novo.";
+}
+function mostrarPill() {
+  const tem = Object.entries(st.agentes).filter(([, v]) => v).map(([k]) => k);
+  const ok = tem.filter((k) => st.contas[k]);
+  $("#agentePonto").classList.toggle("ok", ok.length > 0);
+  $("#agenteTexto").textContent = ok.length ? `Conectado: ${ok.map(nomeAgente).join(" e ")}`
+    : tem.length ? `Falta conectar sua conta (${tem.map(nomeAgente).join(" ou ")})` : "Claude/Codex não encontrados (dá para colar a frase)";
 }
 function mostrarColar(motivo) {
   $("#frase").textContent = `Edite o vídeo estilos/${st.estilo}/videos/${st.video}.mp4 no estilo ${st.estilo}. ${st.cortar ? "Antes, corte os silêncios (ferramentas/cortar_silencios.py)." : "O vídeo já está cortado: não corte silêncios."} Siga o AGENTS.md da pasta estilos-de-edicao (na minha pasta pessoal), do começo ao render, sem parar para pedir aprovação.`;
@@ -320,11 +364,10 @@ function carregarMeus(lista) {
 
 (async () => {
   const e = await estado();
-  st.agentes = e.agentes;
-  st.agente = e.agentes.claude ? "claude" : e.agentes.codex ? "codex" : null;
-  const tem = Object.entries(e.agentes).filter(([, v]) => v).map(([k]) => (k === "claude" ? "Claude Code" : "Codex"));
-  $("#agentePonto").classList.toggle("ok", tem.length > 0);
-  $("#agenteTexto").textContent = tem.length ? `Pronto: ${tem.join(" e ")}` : "Claude/Codex não encontrados (dá para colar a frase)";
+  st.agentes = e.agentes; st.contas = e.contas || {};
+  // prefere o que já está conectado
+  st.agente = ["claude", "codex"].find((k) => e.agentes[k] && st.contas[k]) || (e.agentes.claude ? "claude" : e.agentes.codex ? "codex" : null);
+  mostrarPill();
   desenharEstilos(e.estilos);
   carregarMeus(e.renders);
   const ativo = e.trabalhos.find((t) => t.estado === "editando");
@@ -335,6 +378,7 @@ soltar($("#dropVideo"), $("#inVideo"), enviarVideo);
 soltar($("#dropMusica"), $("#inMusica"), enviarMusica);
 document.querySelectorAll("#seg button").forEach((b) => b.addEventListener("click", () => { st.agente = b.dataset.ag; atualizar(); }));
 $("#btnEditar").addEventListener("click", editar);
+$("#btnConectar").addEventListener("click", conectarConta);
 document.querySelectorAll("#escolhaCorte .opcao").forEach((b) => b.addEventListener("click", () => {
   st.cortar = b.dataset.cortar === "1";
   document.querySelectorAll("#escolhaCorte .opcao").forEach((x) => x.classList.toggle("on", x === b));

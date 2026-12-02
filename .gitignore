@@ -28,3 +28,4 @@ musicas/**/*.m4a
 # efeitos sonoros: cada um põe os seus (o instalador cria silêncio no lugar)
 estilos/*/remotion/public/sons/*.wav
 estilos/*/remotion/public/sons/*.mp3
+.login.log
