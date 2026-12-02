@@ -20,7 +20,7 @@ Abra o **Claude Code** (app do Claude, aba **Code**) ou o **Codex** (app do Chat
 ```
 Instale os Estilos de Edição para mim: https://github.com/clipadoresfilemon/estilos-de-edicao
 Baixe para a pasta ~/estilos-de-edicao e siga o INSTALAR.md de lá até o painel abrir no navegador.
-Se precisar que eu faça algo (como digitar a senha do Mac), me diga exatamente o que fazer.
+Eu não sei programar: não me peça para abrir o Terminal nem colar comando. Se precisar de mim, me diga só em qual botão clicar.
 ```
 
 > **No Codex:** antes de colar, mude o modo para **Acesso total** (Full access), para ele poder instalar os programas.
@@ -32,6 +32,12 @@ Quando terminar, o **painel** abre sozinho no navegador:
    sem cortar nenhuma palavra);
 3. se quiser, escolha uma música;
 4. aperte **Editar vídeo**. O vídeo pronto aparece ali mesmo.
+
+Se aparecer uma janela do Mac pedindo para instalar algo, clique em **Instalar** e digite a senha do Mac na janela (só na
+primeira vez). Se o painel disser **"Falta conectar a sua conta"**, clique em **Conectar minha conta** e depois em **Autorizar**
+no navegador:
+
+<img src="docs/conectar-conta.png" width="480">
 
 Da próxima vez: dois cliques em **`ABRIR-PAINEL.command`**, na pasta `estilos-de-edicao` (na sua pasta pessoal).
 
