@@ -273,7 +273,9 @@ async function editar() {
   if (!st.agente) { mostrarColar(); return; }
   $("#colar").style.display = "none";
   if (!st.contas[st.agente]) { mostrarConectar(true); return; }
-  const r = await (await fetch("/api/editar", { method: "POST", body: JSON.stringify({ estilo: st.estilo, video: st.video, agente: st.agente, cortar: st.cortar }) })).json();
+  let r;
+  try { r = await (await fetch("/api/editar", { method: "POST", body: JSON.stringify({ estilo: st.estilo, video: st.video, agente: st.agente, cortar: st.cortar }) })).json(); }
+  catch { $("#resumo").innerHTML = '<span style="color:var(--vermelho);font-weight:700">O painel perdeu a conexão.</span> Feche esta página e abra de novo com dois cliques em ABRIR-PAINEL.command.'; return; }
   if (r.erro === "conta-desconectada") { st.contas[st.agente] = false; mostrarConectar(true); return; }
   if (r.erro) { $("#resumo").innerHTML = `<span style="color:var(--vermelho);font-weight:700">Não consegui começar: ${r.erro}</span>`; mostrarColar(); return; }
   st.trabalho = { id: r.id, estado: "editando" };
@@ -324,11 +326,16 @@ async function conectarConta() {
   const ag = st.agente;
   $("#btnConectar").disabled = true; $("#btnConectar").textContent = "Esperando você autorizar…";
   $("#conectarEstado").innerHTML = "Abri a página no navegador. Clique em <b>Autorizar</b> e volte para cá.";
-  await fetch("/api/conectar", { method: "POST", body: JSON.stringify({ agente: ag }) });
+  const semPainel = () => {
+    $("#btnConectar").disabled = false; $("#btnConectar").textContent = "Tentar de novo";
+    $("#conectarEstado").innerHTML = '<span style="color:var(--vermelho);font-weight:700">O painel perdeu a conexão.</span> Feche esta página e abra de novo com dois cliques em ABRIR-PAINEL.command.';
+  };
+  try { await fetch("/api/conectar", { method: "POST", body: JSON.stringify({ agente: ag }) }); } catch { return semPainel(); }
   const fim = Date.now() + 10 * 60 * 1000;
   while (Date.now() < fim) {
     await new Promise((r) => setTimeout(r, 3000));
-    const c = await (await fetch("/api/contas")).json();
+    let c;
+    try { c = await (await fetch("/api/contas")).json(); } catch { return semPainel(); }
     if (c[ag]) {
       st.contas = c; mostrarPill();
       $("#conectarEstado").innerHTML = '<span style="color:var(--verde);font-weight:700">Conta conectada ✓</span>';
