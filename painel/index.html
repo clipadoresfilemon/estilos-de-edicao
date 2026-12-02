@@ -186,11 +186,13 @@ function desenharEstilos(estilos) {
   }
 }
 function escolher(id) {
-  if (st.estilo !== id && st.video) { st.video = null; enviarVideo(st.arquivoVideo); }
+  const mudou = st.estilo !== id;
   st.estilo = id;
   document.querySelectorAll(".card").forEach((c) => {
     const on = c.dataset.id === id; c.classList.toggle("sel", on);
   });
+  // o vídeo escolhido antes do estilo (ou num estilo diferente) sobe agora, para a pasta do estilo certo
+  if (st.arquivoVideo && (mudou || !st.video) && !st.enviando) { st.video = null; enviarVideo(st.arquivoVideo); }
   atualizar();
 }
 
@@ -215,12 +217,14 @@ async function enviarVideo(arquivo) {
   st.arquivoVideo = arquivo;
   if (!st.estilo) { $("#arqVideo").innerHTML = cartao(arquivo, "Escolha o estilo acima para enviar."); atualizar(); return; }
   $("#arqVideo").innerHTML = cartao(arquivo, "Enviando…", true);
+  st.enviando = true; atualizar();
   try {
     const r = await subir(arquivo, `/api/enviar?estilo=${st.estilo}&tipo=video&nome=${encodeURIComponent(arquivo.name)}`, (p) => { const b = $("#arqVideo .barra i"); if (b) b.style.width = `${p * 100}%`; });
     st.video = r.video;
     $("#arqVideo").innerHTML = cartao(arquivo, `Pronto · vai virar <b>${r.video}</b> no estilo ${st.estilo}`);
     if (st.arquivoMusica) enviarMusica(st.arquivoMusica);
   } catch (e) { $("#arqVideo").innerHTML = cartao(arquivo, "Erro no envio: " + e.message); }
+  st.enviando = false;
   atualizar();
 }
 async function enviarMusica(arquivo) {
@@ -239,18 +243,31 @@ function cartao(arquivo, det, barra, audio) {
 }
 
 function atualizar() {
-  const pronto = st.estilo && st.video && !(st.trabalho && st.trabalho.estado === "editando");
-  $("#btnEditar").disabled = !pronto;
+  // o botão só trava enquanto edita; se faltar algo, o clique explica o quê
+  $("#btnEditar").disabled = !!(st.trabalho && st.trabalho.estado === "editando");
   const e = st.estilo ? `estilo <b>${st.estilo}</b>` : "nenhum estilo";
-  $("#resumo").innerHTML = st.estilo && st.video ? `Pronto para editar o <b>${st.video}</b> no ${e}${st.cortar ? ", cortando os silêncios" : ", sem cortar"}.` : "Escolha um estilo e suba um vídeo.";
+  $("#resumo").innerHTML = st.enviando ? "Enviando o vídeo…" : st.estilo && st.video ? `Pronto para editar o <b>${st.video}</b> no ${e}${st.cortar ? ", cortando os silêncios" : ", sem cortar"}.` : "Escolha um estilo e suba um vídeo.";
   document.querySelectorAll("#seg button").forEach((b) => { b.classList.toggle("on", b.dataset.ag === st.agente); b.disabled = !st.agentes[b.dataset.ag]; });
 }
 
+function falta() {
+  if (!st.estilo) return "Falta escolher o estilo (passo 1).";
+  if (!st.arquivoVideo) return "Falta subir o vídeo (passo 2).";
+  if (st.enviando) return "Espere o vídeo terminar de subir (a barra amarela no passo 2).";
+  if (!st.video) return "O vídeo não subiu. Arraste de novo no passo 2.";
+  return null;
+}
 async function editar() {
+  const f = falta();
+  if (f) {
+    $("#resumo").innerHTML = `<span style="color:var(--acento);font-weight:700">${f}</span>`;
+    $("#resumo").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   if (!st.agente) { mostrarColar(); return; }
   $("#colar").style.display = "none";
   const r = await (await fetch("/api/editar", { method: "POST", body: JSON.stringify({ estilo: st.estilo, video: st.video, agente: st.agente, cortar: st.cortar }) })).json();
-  if (r.erro) { alert(r.erro); return; }
+  if (r.erro) { $("#resumo").innerHTML = `<span style="color:var(--vermelho);font-weight:700">Não consegui começar: ${r.erro}</span>`; mostrarColar(); return; }
   st.trabalho = { id: r.id, estado: "editando" };
   $("#progresso").style.display = "block"; $("#resultado").style.display = "none"; $("#log").innerHTML = "";
   $("#progresso").scrollIntoView({ behavior: "smooth", block: "start" });
