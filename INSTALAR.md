@@ -4,6 +4,14 @@ A pessoa colou o link deste repositório e pediu para instalar. **Ela não é pr
 tudo você mesmo. Ela só clica em janelas normais do Mac (Instalar, Autorizar) e digita a senha do Mac quando uma janela
 pedir. Fale com ela em frases curtas e simples, sem termo técnico, sem comando para ela copiar.
 
+## Antes de tudo: o computador é um Mac?
+Este pacote **só funciona no Mac (macOS)**. Se o computador da pessoa for **Windows** (ou Linux), **não baixe nem instale
+nada** e responda só isto, com estas palavras:
+
+> Os Estilos de Edição, por enquanto, funcionam **só no Mac**. No Windows ainda não dá para instalar: algumas ferramentas
+> (a que acha o rosto e recorta a pessoa) existem só no Mac. Não instalei nada no seu computador. Assim que sair a versão
+> para Windows, é só colar o mesmo link aqui de novo.
+
 ## 1. Baixar para `~/estilos-de-edicao`
 Use a pasta pessoal (não a Mesa nem Documentos, que podem sincronizar com o iCloud).
 - Já existe `~/estilos-de-edicao`? Atualize: `git -C ~/estilos-de-edicao pull --ff-only` (sem git, baixe o zip de novo,

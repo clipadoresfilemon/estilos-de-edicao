@@ -12,7 +12,7 @@ ok()   { printf "  \033[32m✓\033[0m %s\n" "$1"; }
 passo(){ printf "\n\033[1m%s\033[0m\n" "$1"; }
 falha(){ printf "  \033[31m✗ %s\033[0m\n" "$1"; exit 1; }
 
-[ "$(uname)" = "Darwin" ] || falha "Este pacote é só para Mac (macOS)."
+[ "$(uname)" = "Darwin" ] || falha "Este pacote é só para Mac (macOS). No Windows ainda não funciona: nada foi instalado."
 
 esperar() { # esperar <segundos> <teste>
   local fim=$(( $(date +%s) + $1 )); shift

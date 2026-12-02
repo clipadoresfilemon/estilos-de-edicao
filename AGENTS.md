@@ -5,7 +5,7 @@ App de edição de vídeo para **anúncios e VSLs**, de 30 segundos a 30 minutos
 vídeo inteiro, sozinho, no Mac dela, até o render. Vídeo longo (acima de ~2 min) segue a seção "Vídeo longo" do PROCESSO do estilo.
 
 ## Se te pediram para INSTALAR
-Siga `INSTALAR.md`.
+Siga `INSTALAR.md`. **Só Mac:** num Windows ou Linux, não instale nada e dê o recado do começo do `INSTALAR.md`.
 
 ## Se te pediram para EDITAR um vídeo
 1. Ache o estilo e o vídeo no pedido: `estilos/E0N/videos/VideoN.mp4` (o painel grava lá). Se a pessoa mandou um vídeo
