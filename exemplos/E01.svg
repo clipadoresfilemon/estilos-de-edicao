@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 480" width="270" height="480">
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4a3c"/><stop offset="1" stop-color="#2a2420"/></linearGradient>
+<radialGradient id="v" cx=".5" cy=".45" r=".7"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>
+<rect width="270" height="480" fill="url(#f)"/><rect x="18" y="40" width="70" height="200" fill="#6d5a49" opacity=".5"/><rect x="190" y="30" width="60" height="230" fill="#6d5a49" opacity=".45"/>
+<g><path d='M34 480 C34 275 78 241 135 241 C192 241 236 275 236 480 Z' fill='#16181d'/><rect x='117' y='195' width='36' height='50' rx='8' fill='#b08a72'/><ellipse cx='135' cy='175' rx='38' ry='46' fill='#c9a48a'/><path d='M95 169 C95 117 175 117 175 169 C168 145 102 145 95 169 Z' fill='#141519'/></g>
+<text x="135" y="318" text-anchor="middle" font-family="Inter Tight, Helvetica, Arial, sans-serif" font-weight="700" font-size="22" fill="#fff">e o cara</text>
+<text x="135" y="356" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="44" fill="#fff">trabalha</text>
+<rect width="270" height="480" fill="url(#v)"/>
+</svg>

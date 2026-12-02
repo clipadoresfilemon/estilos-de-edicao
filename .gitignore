@@ -1,0 +1,30 @@
+# instalado no Mac de cada um
+.venv/
+.cache/
+node_modules/
+ferramentas/bin/
+.painel.log
+.DS_Store
+*.parcial
+# vídeos de quem usa (o painel guarda aqui)
+estilos/*/videos/*
+!estilos/*/videos/.gitkeep
+estilos/*/renders/*
+!estilos/*/renders/.gitkeep
+estilos/*/imagens/*
+!estilos/*/imagens/.gitkeep
+estilos/*/remotion/public/Video*/
+estilos/*/remotion/public/videos/
+estilos/*/remotion/public/audio/
+estilos/*/remotion/public/transcricao/
+estilos/*/remotion/public/mascaras/
+estilos/*/remotion/public/trilhas/
+estilos/E03/remotion/public/fontes/ArialRoundedBold.ttf
+estilos/*/remotion/src/Video*/
+estilos/*/remotion/etapas/Video*.json
+musicas/**/*.mp3
+musicas/**/*.wav
+musicas/**/*.m4a
+# efeitos sonoros: cada um põe os seus (o instalador cria silêncio no lugar)
+estilos/*/remotion/public/sons/*.wav
+estilos/*/remotion/public/sons/*.mp3

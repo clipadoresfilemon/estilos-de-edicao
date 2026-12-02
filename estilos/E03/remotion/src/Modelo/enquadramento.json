@@ -1,0 +1,198 @@
+{
+"video": "exemplo inventado",
+"fonte": {
+"w": 1920,
+"h": 1080,
+"fps": 30,
+"dur_s": 11.37
+},
+"como_ler": "Uma amostra a cada 0,5 s. cabeca = centro do rosto (Vision, bin/rostos), px do bruto, mediana de 2,5 s sem atravessar emenda.",
+"passo_s": 0.5,
+"emendas": [],
+"amostras": [
+{
+"t": 0.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 0.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 1.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 1.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 2.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 2.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 3.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 3.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 4.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 4.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 5.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 5.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 6.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 6.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 7.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 7.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 8.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 8.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 9.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 9.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 10.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 10.5,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+},
+{
+"t": 11.0,
+"cabeca": {
+"cx": 960,
+"cy": 420,
+"rosto_larg": 260
+}
+}
+]
+}

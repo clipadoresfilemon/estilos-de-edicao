@@ -1,0 +1,6 @@
+# Sons do E03 (só estes entram no vídeo). Nome do arquivo e quando ele toca.
+riser.wav        — riser no começo de todo vídeo (fade de saída curto)
+click.wav        — entrada numa janela de B-roll (do rosto para o B-roll), revezando com camera.mp3
+camera.mp3       — clique de câmera na entrada numa janela de B-roll, revezando com click.wav
+riser-saida.mp3  — riser curto na volta do B-roll para o rosto (pico no corte; um sim, outro não)
+camera-filme.mp3 — câmera de filme (flash) na saída do B-roll do hook (o estalo cai no corte com borrão)

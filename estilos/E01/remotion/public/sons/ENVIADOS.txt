@@ -1,0 +1,11 @@
+# Sons do estilo (só estes entram no vídeo; ferramentas/etapas.py confere)
+# clik.wav = click longo (frases de 5+ palavras) · clik.mp3 = click curto · ui-click.wav = piscadas do início
+# riser-stop.wav = sobe e para seco · riser.wav = sobe e corta · flash-camera.wav = flash de câmera
+# whoosh.wav = guardado, não usado (sem whoosh nas saídas dos blocos)
+clik.wav
+clik.mp3
+ui-click.wav
+riser-stop.wav
+riser.wav
+whoosh.wav
+flash-camera.wav

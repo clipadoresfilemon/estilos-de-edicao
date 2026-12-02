@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilos de Edição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #0b0b0d; --painel: #141417; --painel2: #1b1b20; --linha: #2a2a31; --texto: #f4f4f5; --suave: #a1a1aa; --fraco: #71717a;
+    --acento: #ffd60a; --acento-texto: #111; --vermelho: #ff3b30; --verde: #34c759; --raio: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fundo); color: var(--texto); font-family: "Inter Tight", -apple-system, system-ui, sans-serif; }
+  body { min-height: 100vh; background:
+    radial-gradient(900px 500px at 85% -10%, rgba(255,214,10,.10), transparent 60%),
+    radial-gradient(700px 400px at -10% 20%, rgba(255,59,48,.07), transparent 60%), var(--fundo); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 80px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 36px; flex-wrap: wrap; }
+  .marca { display: flex; align-items: center; gap: 14px; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--acento); display: grid; place-items: center; color: #111; font-weight: 800; font-size: 20px; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; font-weight: 800; }
+  h1 em { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 1.15em; color: var(--acento); }
+  .sub { color: var(--suave); font-size: 14px; margin-top: 2px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--linha); border-radius: 999px; color: var(--suave); font-size: 13px; background: rgba(255,255,255,.02); }
+  .ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--fraco); }
+  .ponto.ok { background: var(--verde); box-shadow: 0 0 10px var(--verde); }
+  .passo { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 16px; }
+  .num { width: 28px; height: 28px; border-radius: 50%; background: var(--painel2); border: 1px solid var(--linha); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--acento); flex: none; transform: translateY(4px); }
+  .passo h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  .passo p { margin: 4px 0 0; color: var(--suave); font-size: 14px; }
+  .estilos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { position: relative; background: var(--painel); border: 1.5px solid var(--linha); border-radius: var(--raio); overflow: hidden; cursor: pointer; transition: transform .25s cubic-bezier(.16,1,.3,1), border-color .2s, box-shadow .2s; text-align: left; color: inherit; font: inherit; padding: 0; }
+  .card:hover { transform: translateY(-3px); border-color: #3a3a44; }
+  .card.sel { border-color: var(--acento); box-shadow: 0 0 0 4px rgba(255,214,10,.12), 0 20px 50px -20px rgba(255,214,10,.35); }
+  .card .tela { aspect-ratio: 9/16; max-height: 420px; width: 100%; background: #000; position: relative; overflow: hidden; }
+  .card video, .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .tag { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,.6); backdrop-filter: blur(8px); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  .card .marcado { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--acento); color: #111; display: none; place-items: center; font-weight: 800; }
+  .card.sel .marcado { display: grid; }
+  .card .info { padding: 16px 18px 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card .desc { color: var(--suave); font-size: 13.5px; line-height: 1.45; min-height: 58px; }
+  .card .tempo { margin-top: 10px; font-size: 12px; color: var(--fraco); }
+  .drop { display: block; border: 2px dashed var(--linha); border-radius: var(--raio); background: var(--painel); padding: 34px 20px; text-align: center; cursor: pointer; transition: border-color .2s, background .2s; }
+  .drop:hover, .drop.sobre { border-color: var(--acento); background: #17170f; }
+  .drop .grande { font-size: 17px; font-weight: 600; }
+  .drop .peq { color: var(--suave); font-size: 13px; margin-top: 6px; }
+  .arquivo { display: flex; align-items: center; gap: 14px; background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; padding: 12px 14px; margin-top: 12px; }
+  .arquivo video { width: 54px; height: 96px; object-fit: cover; border-radius: 8px; background: #000; }
+  .arquivo .nome { font-weight: 600; word-break: break-all; }
+  .arquivo .det { color: var(--suave); font-size: 13px; }
+  .barra { height: 6px; background: var(--painel2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .barra i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .2s; }
+  .linha2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .opc { margin-top: 14px; color: var(--suave); font-size: 13px; }
+  .opc button.link { background: none; border: 0; color: var(--acento); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
+  .acao { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn { appearance: none; border: 0; background: var(--acento); color: var(--acento-texto); font: inherit; font-weight: 800; font-size: 17px; padding: 16px 30px; border-radius: 14px; cursor: pointer; transition: transform .15s, filter .15s, opacity .2s; }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+  .btn.sec { background: var(--painel2); color: var(--texto); border: 1px solid var(--linha); font-size: 14px; padding: 11px 16px; font-weight: 600; }
+  .seg { display: inline-flex; background: var(--painel); border: 1px solid var(--linha); border-radius: 12px; padding: 4px; }
+  .seg button { background: none; border: 0; color: var(--suave); font: inherit; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 9px; cursor: pointer; }
+  .seg button.on { background: var(--painel2); color: var(--texto); }
+  .seg button:disabled { opacity: .35; cursor: not-allowed; }
+  .escolha { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .opcao { display: flex; gap: 14px; align-items: flex-start; text-align: left; background: var(--painel); border: 1.5px solid var(--linha); border-radius: var(--raio); padding: 18px; cursor: pointer; color: inherit; font: inherit; transition: border-color .2s, box-shadow .2s; }
+  .opcao:hover { border-color: #3a3a44; }
+  .opcao.on { border-color: var(--acento); box-shadow: 0 0 0 4px rgba(255,214,10,.12); }
+  .opcao .bola { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--linha); flex: none; margin-top: 2px; display: grid; place-items: center; }
+  .opcao.on .bola { border-color: var(--acento); }
+  .opcao.on .bola::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--acento); }
+  .opcao b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .opcao span.d { color: var(--suave); font-size: 13.5px; line-height: 1.45; }
+  .resumo { color: var(--suave); font-size: 14px; }
+  .progresso { margin-top: 18px; background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; display: none; }
+  .progresso .topo { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--linha); gap: 10px; flex-wrap: wrap; }
+  .estado { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .giro { width: 16px; height: 16px; border: 2.5px solid var(--linha); border-top-color: var(--acento); border-radius: 50%; animation: giro 0.9s linear infinite; }
+  @keyframes giro { to { transform: rotate(360deg); } }
+  .log { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; line-height: 1.6; color: #d4d4d8; padding: 14px 18px; max-height: 300px; overflow: auto; white-space: pre-wrap; }
+  .log .cmd { color: var(--fraco); }
+  .resultado { display: none; padding: 18px; gap: 20px; align-items: flex-start; flex-wrap: wrap; border-top: 1px solid var(--linha); }
+  .resultado video { width: 270px; max-width: 100%; aspect-ratio: 9/16; border-radius: 14px; background: #000; }
+  .colar { margin-top: 14px; background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; padding: 14px; display: none; }
+  .colar code { display: block; background: #0f0f12; border: 1px solid var(--linha); border-radius: 10px; padding: 12px; font-size: 13px; color: #e4e4e7; white-space: pre-wrap; margin: 10px 0; }
+  .meus { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .meu { background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; }
+  .meu video { width: 100%; aspect-ratio: 9/16; background: #000; display: block; object-fit: cover; }
+  .meu .rod { padding: 10px 12px; font-size: 12.5px; color: var(--suave); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .meu .rod button { background: none; border: 0; color: var(--acento); cursor: pointer; font: inherit; font-size: 12.5px; }
+  .vazio { color: var(--fraco); font-size: 14px; padding: 20px; border: 1px dashed var(--linha); border-radius: 14px; text-align: center; }
+  footer { margin-top: 50px; color: var(--fraco); font-size: 12.5px; text-align: center; }
+  @media (max-width: 860px) { .estilos, .escolha { grid-template-columns: 1fr; } .card .tela { max-height: 360px; aspect-ratio: 4/5; } .linha2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="marca">
+      <div class="logo">✂</div>
+      <div>
+        <h1>Estilos de <em>Edição</em></h1>
+        <div class="sub">Anúncios e VSLs, de 30 segundos a 30 minutos. Escolha o estilo, suba o vídeo, aperte editar: a IA faz o resto no seu Mac.</div>
+      </div>
+    </div>
+    <div class="pill" id="agentePill"><span class="ponto" id="agentePonto"></span><span id="agenteTexto">procurando o Claude e o Codex…</span></div>
+  </header>
+
+  <div class="passo"><div class="num">1</div><div><h2>Escolha o estilo</h2><p>Clique para escolher. Todos saem em vídeo vertical (1080×1920).</p></div></div>
+  <div class="estilos" id="estilos"></div>
+
+  <div class="passo"><div class="num">2</div><div><h2>Suba o seu vídeo</h2><p>Uma pessoa falando para a câmera, deitado ou em pé, de 30 s a 30 min (.mp4 ou .mov).</p></div></div>
+  <div class="linha2">
+    <div>
+      <label class="drop" id="dropVideo">
+        <div class="grande">Arraste o vídeo aqui</div>
+        <div class="peq">ou clique para escolher no Mac</div>
+        <input type="file" id="inVideo" accept="video/*" hidden>
+      </label>
+      <div id="arqVideo"></div>
+    </div>
+    <div>
+      <label class="drop" id="dropMusica">
+        <div class="grande">Música <span style="color:var(--fraco);font-weight:500">(opcional)</span></div>
+        <div class="peq">Sem música aqui, usa uma da pasta <b>musicas</b>, se houver</div>
+        <input type="file" id="inMusica" accept="audio/*" hidden>
+      </label>
+      <div id="arqMusica"></div>
+    </div>
+  </div>
+  <div class="escolha" id="escolhaCorte">
+    <button class="opcao on" data-cortar="1"><span class="bola"></span><span><b>✂ Cortar os silêncios</b><span class="d">Tira o máximo de pausa, deixa o vídeo dinâmico e não corta nenhuma palavra. O original fica guardado.</span></span></button>
+    <button class="opcao" data-cortar="0"><span class="bola"></span><span><b>✓ O vídeo já está cortado</b><span class="d">Usa o vídeo exatamente como você subiu.</span></span></button>
+  </div>
+
+  <div class="passo"><div class="num">3</div><div><h2>Editar</h2><p id="resumo" class="resumo">Escolha um estilo e suba um vídeo.</p></div></div>
+  <div class="acao">
+    <button class="btn" id="btnEditar" disabled>Editar vídeo</button>
+    <div class="seg" id="seg">
+      <button data-ag="claude">Claude</button>
+      <button data-ag="codex">Codex</button>
+    </div>
+  </div>
+  <div class="colar" id="colar">
+    <div id="colarMotivo"><b>Não achei o Claude Code nem o Codex instalados como comando.</b></div><div style="margin-top:6px">Sem problema: copie a frase abaixo e cole na conversa do Claude Code (ou do Codex). Ele edita do mesmo jeito.</div>
+    <code id="frase"></code>
+    <button class="btn sec" id="btnCopiar">Copiar a frase</button>
+  </div>
+
+  <div class="progresso" id="progresso">
+    <div class="topo">
+      <div class="estado" id="estado"><div class="giro"></div><span>Editando…</span></div>
+      <div style="display:flex;gap:10px;align-items:center"><span class="resumo" id="tempo">0:00</span><button class="btn sec" id="btnParar">Parar</button></div>
+    </div>
+    <div class="log" id="log"></div>
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <div class="passo"><div class="num">✓</div><div><h2>Meus vídeos</h2><p>Tudo o que já foi editado, do mais novo para o mais antigo.</p></div></div>
+  <div class="meus" id="meus"></div>
+
+  <footer>Tudo roda no seu Mac. Os vídeos ficam na pasta <b>estilos-de-edicao/estilos</b>.</footer>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const st = { cortar: true, estilo: null, video: null, arquivoVideo: null, agente: null, agentes: {}, trabalho: null, mudo: true };
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+async function estado() { return (await fetch("/api/estado")).json(); }
+
+function desenharEstilos(estilos) {
+  const box = $("#estilos"); box.innerHTML = "";
+  for (const [id, e] of Object.entries(estilos)) {
+    const c = document.createElement("div");
+    c.className = "card"; c.dataset.id = id; c.tabIndex = 0; c.setAttribute("role", "button");
+    c.innerHTML = `<div class="tela"><img src="/exemplos/${id}.svg" alt="Prévia do estilo ${id}">
+      <span class="tag">${id}</span><span class="marcado">✓</span></div>
+      <div class="info"><h3>${e.nome}</h3><div class="desc">${e.resumo}</div><div class="tempo">⏱ ${e.tempo}</div></div>`;
+    c.addEventListener("click", () => escolher(id));
+    c.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); escolher(id); } });
+    box.appendChild(c);
+  }
+}
+function escolher(id) {
+  if (st.estilo !== id && st.video) { st.video = null; enviarVideo(st.arquivoVideo); }
+  st.estilo = id;
+  document.querySelectorAll(".card").forEach((c) => {
+    const on = c.dataset.id === id; c.classList.toggle("sel", on);
+  });
+  atualizar();
+}
+
+function soltar(zona, input, fn) {
+  zona.addEventListener("dragover", (e) => { e.preventDefault(); zona.classList.add("sobre"); });
+  zona.addEventListener("dragleave", () => zona.classList.remove("sobre"));
+  zona.addEventListener("drop", (e) => { e.preventDefault(); zona.classList.remove("sobre"); if (e.dataTransfer.files[0]) fn(e.dataTransfer.files[0]); });
+  input.addEventListener("change", () => input.files[0] && fn(input.files[0]));
+}
+function subir(arquivo, url, onProg) {
+  return new Promise((ok, erro) => {
+    const x = new XMLHttpRequest();
+    x.open("POST", url);
+    x.upload.onprogress = (e) => e.lengthComputable && onProg(e.loaded / e.total);
+    x.onload = () => (x.status === 200 ? ok(JSON.parse(x.responseText)) : erro(new Error(x.responseText)));
+    x.onerror = () => erro(new Error("falhou o envio"));
+    x.send(arquivo);
+  });
+}
+async function enviarVideo(arquivo) {
+  if (!arquivo) return;
+  st.arquivoVideo = arquivo;
+  if (!st.estilo) { $("#arqVideo").innerHTML = cartao(arquivo, "Escolha o estilo acima para enviar."); atualizar(); return; }
+  $("#arqVideo").innerHTML = cartao(arquivo, "Enviando…", true);
+  try {
+    const r = await subir(arquivo, `/api/enviar?estilo=${st.estilo}&tipo=video&nome=${encodeURIComponent(arquivo.name)}`, (p) => { const b = $("#arqVideo .barra i"); if (b) b.style.width = `${p * 100}%`; });
+    st.video = r.video;
+    $("#arqVideo").innerHTML = cartao(arquivo, `Pronto · vai virar <b>${r.video}</b> no estilo ${st.estilo}`);
+    if (st.arquivoMusica) enviarMusica(st.arquivoMusica);
+  } catch (e) { $("#arqVideo").innerHTML = cartao(arquivo, "Erro no envio: " + e.message); }
+  atualizar();
+}
+async function enviarMusica(arquivo) {
+  st.arquivoMusica = arquivo;
+  if (!st.video) { $("#arqMusica").innerHTML = cartao(arquivo, "Vai junto quando o vídeo terminar de subir.", false, true); return; }
+  $("#arqMusica").innerHTML = cartao(arquivo, "Enviando…", true, true);
+  try {
+    await subir(arquivo, `/api/enviar?estilo=${st.estilo}&tipo=musica&video=${st.video}&nome=${encodeURIComponent(arquivo.name)}`, (p) => { const b = $("#arqMusica .barra i"); if (b) b.style.width = `${p * 100}%`; });
+    $("#arqMusica").innerHTML = cartao(arquivo, "Pronto · esta música vai no vídeo", false, true);
+  } catch (e) { $("#arqMusica").innerHTML = cartao(arquivo, "Erro no envio: " + e.message, false, true); }
+}
+function cartao(arquivo, det, barra, audio) {
+  const url = URL.createObjectURL(arquivo);
+  return `<div class="arquivo">${audio ? '<div style="font-size:30px;width:54px;text-align:center">♪</div>' : `<video src="${url}" muted></video>`}
+    <div style="flex:1;min-width:0"><div class="nome">${arquivo.name}</div><div class="det">${(arquivo.size / 1e6).toFixed(1)} MB · ${det}</div>${barra ? '<div class="barra"><i></i></div>' : ""}</div></div>`;
+}
+
+function atualizar() {
+  const pronto = st.estilo && st.video && !(st.trabalho && st.trabalho.estado === "editando");
+  $("#btnEditar").disabled = !pronto;
+  const e = st.estilo ? `estilo <b>${st.estilo}</b>` : "nenhum estilo";
+  $("#resumo").innerHTML = st.estilo && st.video ? `Pronto para editar o <b>${st.video}</b> no ${e}${st.cortar ? ", cortando os silêncios" : ", sem cortar"}.` : "Escolha um estilo e suba um vídeo.";
+  document.querySelectorAll("#seg button").forEach((b) => { b.classList.toggle("on", b.dataset.ag === st.agente); b.disabled = !st.agentes[b.dataset.ag]; });
+}
+
+async function editar() {
+  if (!st.agente) { mostrarColar(); return; }
+  $("#colar").style.display = "none";
+  const r = await (await fetch("/api/editar", { method: "POST", body: JSON.stringify({ estilo: st.estilo, video: st.video, agente: st.agente, cortar: st.cortar }) })).json();
+  if (r.erro) { alert(r.erro); return; }
+  st.trabalho = { id: r.id, estado: "editando" };
+  $("#progresso").style.display = "block"; $("#resultado").style.display = "none"; $("#log").innerHTML = "";
+  $("#progresso").scrollIntoView({ behavior: "smooth", block: "start" });
+  acompanhar();
+  atualizar();
+}
+async function acompanhar() {
+  if (!st.trabalho) return;
+  const t = await (await fetch("/api/trabalho/" + encodeURIComponent(st.trabalho.id))).json();
+  st.trabalho = t;
+  $("#tempo").textContent = fmt(((t.fim || t.agora) - t.inicio) / 1000);
+  const log = $("#log"), embaixo = log.scrollTop + log.clientHeight >= log.scrollHeight - 30;
+  log.innerHTML = t.linhas.map((l) => `<div class="${l.startsWith("→") ? "cmd" : ""}">${l.replace(/[<&]/g, (c) => ({ "<": "&lt;", "&": "&amp;" }[c]))}</div>`).join("");
+  if (embaixo) log.scrollTop = log.scrollHeight;
+  const textos = { editando: '<div class="giro"></div><span>Editando… pode continuar usando o Mac</span>', pronto: '<span style="color:var(--verde)">●</span><span>Vídeo pronto!</span>',
+    terminou: '<span style="color:var(--acento)">●</span><span>Terminou (sem render encontrado: veja o registro)</span>', erro: '<span style="color:var(--vermelho)">●</span><span>Parou com erro (veja o registro)</span>', parado: "<span>Parado</span>" };
+  $("#estado").innerHTML = textos[t.estado] || t.estado;
+  $("#btnParar").style.display = t.estado === "editando" ? "" : "none";
+  if (t.estado === "editando") setTimeout(acompanhar, 2000);
+  else {
+    if (t.render) {
+      $("#resultado").style.display = "flex";
+      $("#resultado").innerHTML = `<video src="/arquivo?caminho=${encodeURIComponent(t.render)}" controls autoplay></video>
+        <div><div style="font-weight:700;font-size:18px;margin-bottom:6px">${t.render.split("/").pop()}</div><div class="resumo" style="margin-bottom:14px">${t.render}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sec" href="/arquivo?caminho=${encodeURIComponent(t.render)}" download>Baixar</a>
+        <button class="btn sec" onclick="finder('${t.render}')">Mostrar no Finder</button></div></div>`;
+    }
+    else if (t.estado === "erro" || t.estado === "terminou") {
+      const login = t.linhas.some((l) => /authenticat|log ?in|login|unauthori/i.test(l));
+      mostrarColar(login ? `<b>O ${t.agente === "codex" ? "Codex" : "Claude Code"} deste Mac pediu login.</b> Abra o Terminal, digite <code style="display:inline;padding:2px 6px">${t.agente}</code>, aperte Enter e entre na sua conta. Ou cole a frase abaixo na conversa:` : "<b>O agente parou antes do fim.</b>");
+    }
+    carregarMeus(); atualizar();
+  }
+}
+function mostrarColar(motivo) {
+  $("#frase").textContent = `Edite o vídeo estilos/${st.estilo}/videos/${st.video}.mp4 no estilo ${st.estilo}. ${st.cortar ? "Antes, corte os silêncios (ferramentas/cortar_silencios.py)." : "O vídeo já está cortado: não corte silêncios."} Siga o AGENTS.md da pasta estilos-de-edicao (na minha pasta pessoal), do começo ao render, sem parar para pedir aprovação.`;
+  if (motivo) $("#colarMotivo").innerHTML = motivo;
+  $("#colar").style.display = "block";
+}
+function finder(c) { fetch("/api/finder", { method: "POST", body: JSON.stringify({ caminho: c }) }); }
+
+function carregarMeus(lista) {
+  const go = (l) => {
+    $("#meus").innerHTML = l.length ? l.map((r) => `<div class="meu"><video src="/arquivo?caminho=${encodeURIComponent(r.arquivo)}#t=1" controls preload="metadata"></video>
+      <div class="rod"><span><b>${r.estilo}</b> · ${r.nome.replace(/\.mp4$/, "")}</span><button onclick="finder('${r.arquivo}')">Finder</button></div></div>`).join("")
+      : '<div class="vazio">Nenhum vídeo editado ainda. O primeiro aparece aqui.</div>';
+  };
+  lista ? go(lista) : estado().then((e) => go(e.renders));
+}
+
+(async () => {
+  const e = await estado();
+  st.agentes = e.agentes;
+  st.agente = e.agentes.claude ? "claude" : e.agentes.codex ? "codex" : null;
+  const tem = Object.entries(e.agentes).filter(([, v]) => v).map(([k]) => (k === "claude" ? "Claude Code" : "Codex"));
+  $("#agentePonto").classList.toggle("ok", tem.length > 0);
+  $("#agenteTexto").textContent = tem.length ? `Pronto: ${tem.join(" e ")}` : "Claude/Codex não encontrados (dá para colar a frase)";
+  desenharEstilos(e.estilos);
+  carregarMeus(e.renders);
+  const ativo = e.trabalhos.find((t) => t.estado === "editando");
+  if (ativo) { st.trabalho = ativo; $("#progresso").style.display = "block"; acompanhar(); }
+  atualizar();
+})();
+soltar($("#dropVideo"), $("#inVideo"), enviarVideo);
+soltar($("#dropMusica"), $("#inMusica"), enviarMusica);
+document.querySelectorAll("#seg button").forEach((b) => b.addEventListener("click", () => { st.agente = b.dataset.ag; atualizar(); }));
+$("#btnEditar").addEventListener("click", editar);
+document.querySelectorAll("#escolhaCorte .opcao").forEach((b) => b.addEventListener("click", () => {
+  st.cortar = b.dataset.cortar === "1";
+  document.querySelectorAll("#escolhaCorte .opcao").forEach((x) => x.classList.toggle("on", x === b));
+  atualizar();
+}));
+$("#btnParar").addEventListener("click", () => fetch("/api/parar/" + encodeURIComponent(st.trabalho.id), { method: "POST" }).then(acompanhar));
+$("#btnCopiar").addEventListener("click", () => { navigator.clipboard.writeText($("#frase").textContent); $("#btnCopiar").textContent = "Copiado ✓"; });
+</script>
+</body>
+</html>

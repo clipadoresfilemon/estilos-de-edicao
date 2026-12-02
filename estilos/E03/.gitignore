@@ -1,0 +1,11 @@
+# Arquivos de cada vídeo ficam só no Mac de quem edita
+remotion/node_modules/
+remotion/public/Video*/
+remotion/public/fontes/*.ttf
+remotion/src/Video*/
+remotion/etapas/Video*.json
+remotion/ferramentas/__pycache__/
+videos/*
+!videos/.gitkeep
+renders/*
+!renders/.gitkeep

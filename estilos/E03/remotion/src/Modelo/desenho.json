@@ -1,0 +1,21 @@
+{
+ "_exemplo": "desenho inventado, só para mostrar o formato (o rascunho.py escreve o de cada vídeo)",
+ "dur": 11.367,
+ "bruto": [1920, 1080],
+ "voz_volume": 1.0,
+ "efeitos_fator": 1.0,
+ "headline": "Quem continua vence quem começa cedo",
+ "topo_cabelo_fator": 1.05,
+ "segs": [
+  {"de": 0.0, "ate": 1.9, "tipo": "C", "pushIn": 0.15, "broll": "b1", "ini": 0},
+  {"de": 1.9, "ate": 2.62, "tipo": "C", "pushIn": 0.18, "borrao": true, "somSaida": "camera-filme", "broll": "b2", "ini": 0},
+  {"de": 2.62, "ate": 4.15, "tipo": "B"},
+  {"de": 4.15, "ate": 5.78, "tipo": "C", "broll": "b3", "ini": 0, "pushIn": 0.18, "flash": true},
+  {"de": 5.78, "ate": 6.92, "tipo": "A", "zoomLento": true},
+  {"de": 6.92, "ate": 8.57, "tipo": "M", "manchete": "Empresa quase quebrou em 2008 e virou referência"},
+  {"de": 8.57, "ate": 10.3, "tipo": "E", "borrao": true, "planos": [
+   {"broll": "j1", "de": 8.57}, {"broll": "j2", "de": 9.1}, {"broll": "j3", "de": 9.5}, {"broll": "j4", "de": 9.95}
+  ]},
+  {"de": 10.3, "ate": 11.367, "tipo": "D", "pushIn": 0.08, "borrao": true, "broll": "b4", "ini": 0, "foco": "50% 50%"}
+ ]
+}
